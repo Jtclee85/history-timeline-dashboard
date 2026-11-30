@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="6개 모둠의 한국사 연표 과제 검토 현황"><title>한국사 연표 대시보드</title><style>:root{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:#eef9ff;background:#080c18;color-scheme:dark;--border:#293c59;--muted:#a8bfd2;--cyan:#74f9ef;--violet:#dbabff}*{box-sizing:border-box}body{margin:0;min-height:100vh;isolation:isolate;background:radial-gradient(ellipse at 8% 0,#0e3440 0,transparent 43%),radial-gradient(ellipse at 94% 0,#2b1841 0,transparent 39%),#080c18}body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}body::before{background:linear-gradient(#65f8f00b 1px,transparent 1px),linear-gradient(90deg,#65f8f00b 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(#000,transparent 90%)}body::after{inset:-25% 0 auto;height:24vh;background:linear-gradient(transparent,#65f8f009 82%,#65f8f020 99%,transparent);animation:sweep 12s linear infinite}header,main,footer{width:min(100% - 40px,1900px);margin:auto}header{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.065em;line-height:1.18}h2{font-size:19px}h3{font-size:17px;letter-spacing:-.035em}.subtitle,.toolbar p,.snapshot{font-size:12px;color:var(--muted)}.subtitle{margin-top:3px}.toolbar,.actions,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{justify-content:flex-end}.toolbar p{flex-basis:100%;text-align:right}.snapshot:before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}.working .snapshot:before{animation:pulse .85s ease-in-out infinite}.working #live-status{color:var(--cyan)}button{font:inherit;font-size:12px;font-weight:700;color:var(--cyan);background:#122b38;border:1px solid #386d76;border-radius:6px;padding:5px 9px;cursor:pointer}button:hover{background:#1d4050}a{color:var(--cyan);text-underline-offset:3px}:focus-visible{outline:2px solid var(--violet);outline-offset:3px}main{padding:8px 0}.stats{display:flex;gap:20px;flex-wrap:wrap;padding:0 3px 8px;font-size:12px;color:var(--muted)}.stat strong{color:var(--cyan);font:700 15px Consolas,monospace;margin-left:6px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}article{position:relative;min-width:0;border:1px solid var(--border);border-radius:10px;background:linear-gradient(155deg,#132337f5,#101429f7 70%);padding:10px 12px;animation:enter .55s ease-out both;animation-delay:calc(var(--i)*55ms)}article::before{content:"";position:absolute;top:-1px;left:13px;width:56px;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}article:nth-child(even)::before{background:var(--violet);box-shadow:0 0 8px var(--violet)}.row{justify-content:space-between}.row>a{font-size:12px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:5px 0 7px}.metric-label{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:12px}.metric-label strong{color:var(--cyan);font:700 17px Consolas,monospace}.metric:nth-child(2) strong{color:var(--violet)}.track{height:5px;margin-top:3px;border-radius:4px;background:#26334b;overflow:hidden}.fill{height:100%;transform-origin:left;background:linear-gradient(90deg,#235f9d,#73fff0);animation:fill .8s ease-out both;animation-delay:calc(var(--i)*70ms)}.metric:nth-child(2) .fill{background:linear-gradient(90deg,#5947ac,#e6b7ff)}.columns{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:10px}.columns>section+section{border-left:1px solid #293a54;padding-left:9px}h4{margin:0 0 3px;color:#d9e8f9;font-size:12px}ul{list-style:none;margin:0;padding:0}li{padding:3px 0;border-top:1px solid #27354a;font-size:12px;line-height:1.27;overflow-wrap:anywhere}li p{margin:1px 0 0;font-size:11.5px;line-height:1.28;color:var(--muted)}.review-heading{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}.badge{font-size:10px;color:#8ef5d6}.s1{color:#ffd684}.s0{color:#ffadd1}.events time{color:var(--cyan);font:11px Consolas,monospace;margin-right:5px}.events strong{font-size:11.5px}footer{padding:0 0 8px;font-size:12px;color:var(--muted)}summary{cursor:pointer}footer p{margin:4px 0}.refs a{margin-right:8px}dialog{width:min(470px,calc(100% - 26px));background:#131e32;color:inherit;border:1px solid #496685;border-radius:12px;padding:20px}dialog::backdrop{background:#060911b8}dialog p{font-size:13px;color:var(--muted);margin:5px 0}dialog label{display:block;font-size:13px;margin:9px 0}dialog input{display:block;width:100%;padding:7px;margin-top:3px;border:1px solid #496685;border-radius:5px;font:inherit}@keyframes sweep{to{transform:translateY(125vh)}}@keyframes pulse{50%{opacity:.32;box-shadow:0 0 15px var(--cyan)}}@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media(max-width:1350px){.columns{grid-template-columns:1fr}.columns>section+section{border-left:0;padding-left:0}.events{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){header{grid-template-columns:1fr}.toolbar{justify-content:flex-start}.toolbar p{text-align:left}.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}.grid article{transition:border-color .2s,box-shadow .2s;cursor:pointer}.grid article:hover,.grid article:focus-within{border-color:#64c3d5;box-shadow:0 0 20px #64c3d525}.card-button{position:static;padding:0;background:none!important;border:0;color:#eef9ff;font:inherit;font-weight:700}.card-button::after{content:"";position:absolute;inset:0;border-radius:10px}.card-button:focus-visible{outline:none}.card-button:focus-visible::after{outline:2px solid var(--violet);outline-offset:2px}.card-hint{font-size:11px;color:var(--cyan)}.grid .events{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}.grid .summary-list li{padding:5px 0}.group-dialog{width:min(900px,calc(100% - 34px));max-height:calc(100dvh - 44px);overflow:auto;animation:enter .25s ease-out}.group-dialog .columns{margin:12px 0;grid-template-columns:1fr 1fr}.group-dialog li{padding:7px 0;font-size:13px}.group-dialog li p{font-size:12px}.group-dialog .events{display:block}.group-dialog .row{gap:12px}.group-dialog h4{font-size:14px}@media(max-width:580px){.group-dialog .columns{grid-template-columns:1fr}.grid .events{grid-template-columns:1fr}}.review-badges{display:inline-flex;flex-wrap:wrap;gap:3px 7px}
+.image-muted{color:var(--muted)}
+.group-dialog .image-note{color:var(--violet);margin-top:4px}
+.grid article{padding:clamp(13px,2vh,21px) clamp(14px,1.35vw,25px)}
+.grid h3{font-size:clamp(19px,2.45vh,27px)}
+.grid .metrics{gap:clamp(13px,2.3vh,25px) 18px;margin:clamp(12px,2.05vh,23px) 0 2px}
+.grid .metric{min-width:0}
+.grid .metric-label{display:grid;gap:3px;justify-content:stretch;font-size:clamp(12px,1.55vh,16px)}
+.grid .metric-label strong{font-size:clamp(22px,4vh,40px)}
+.grid .track{height:clamp(5px,.85vh,9px);margin-top:6px}
+.grid .metric:nth-child(3) strong{color:#ffd795}
+.grid .metric:nth-child(3) .fill{background:linear-gradient(90deg,#ad5e4c,#ffd795)}
+.grid .metric:nth-child(4) strong{color:#abffd3}
+.grid .metric:nth-child(4) .fill{background:linear-gradient(90deg,#278b77,#abffd3)}
+@media(min-width:1200px) and (min-height:680px){
+  main{padding:clamp(10px,2vh,21px) 0 12px}
+  .grid{gap:clamp(10px,1.7vh,18px)}
+}</style></head><body><header><div><h1>한국사 연표 대시보드</h1><p class="subtitle">강화도 조약부터 대한제국 수립까지 · 1876–1897년</p></div><div class="toolbar"><span class="snapshot">2026. 11. 30. 확인본</span><button id="api-open" type="button">API 연결</button><button id="api-stop" type="button" hidden>연결 해제</button><p id="live-status" role="status">연결 시 10초마다 변경 확인</p></div></header><main><section class="grid" id="groups" aria-label="모둠별 현황"></section></main><footer><details><summary>AI 검토 기준과 참고 자료</summary><p>게시글 제목과 본문의 역사적 사실을 검토합니다. 1876년 강화도 조약부터 1897년 대한제국 선포까지의 사건은 정확하면 2점, 일부 사실 오류가 있으면 1점, 주요 오류가 있거나 중심 사건이 범위 밖이거나 확인 가능한 사실이 없으면 0점입니다. 분량이나 세부 설명의 생략은 감점 사유가 아닙니다. 정확도는 획득점수를 총 가능점수로 나눈 값이며, 전체 정확도는 게시글 수를 반영합니다. 실시간 연결 후 첨부 이미지의 사건 관련성, 시대 표현, 출처 및 재현 표기를 본문과 별도로 검토합니다. 이미지 적합도는 판정이 내려진 이미지 중 적합 비율입니다. 이미지 없음, 확인 불가, 판단 보류는 집계에서 제외합니다. 과제 완성도는 기준 사건 11개에 대해 정확한 설명 2점, 일부 오류 1점, 미반영 또는 중대한 오류 0점으로 계산합니다. 댓글은 검토 대상에서 제외합니다. 추가 추천은 참고 자료를 바탕으로 고른 11개 사건 중 모둠 연표에 아직 확인되지 않은 사건입니다. 정확도는 과제 기간 안의 모든 사건을 대상으로 판단합니다.</p><p class="refs"><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i400800">강화도 조약</a><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i400500">갑신정변</a><a href="https://contents.history.go.kr/data/pdf/nh/nh_039_0060.pdf">동학 농민 운동</a><a href="https://contents.history.go.kr/mobile/ht/view.do?levelId=ht_003_0010">대한제국 연표</a><a href="https://contents.history.go.kr/mobile/ht/view.do?levelId=ht_003_0020_0030_0020">독립협회</a></p></details></footer><dialog class="group-dialog" id="group-dialog" aria-labelledby="group-dialog-title"><div class="row"><h2 id="group-dialog-title"></h2><button id="group-close" type="button" autofocus>닫기</button></div><div id="group-content"></div></dialog><dialog id="api-dialog" aria-labelledby="api-title"><form id="api-form"><h2 id="api-title">실시간 AI 검토 연결</h2><p>키와 검토 결과는 현재 탭의 메모리에 유지됩니다. 게시글 제목·본문과 읽을 수 있는 첨부 이미지·캡션이 검토를 위해 OpenAI API에 전송됩니다. 작성자 계정 정보와 댓글은 전송하지 않습니다.</p><label>Padlet API 키<input name="padlet" type="password" required autocomplete="off" spellcheck="false"></label><label>OpenAI API 키<input name="openai" type="password" required autocomplete="off" spellcheck="false"></label><div class="actions"><button id="api-cancel" type="button">닫기</button><button type="submit">연결하고 분석</button></div></form></dialog><script>
+const reviews=[[[0,2,"불평등 조약과 개항의 영향을 잘 설명했습니다. 1876년을 제목에 붙이고 연안 측량권이나 영사 재판권을 한 가지 덧붙이세요."],[3,0,"1884년 12월 4일로 고치고, 인물 이름을 박영효·서광범으로 바로잡으세요."],[5,1,"지도자 이름은 전봉준입니다. 1차 봉기의 탐관오리 수탈 반대와 2차 봉기의 일본군에 대한 저항을 구분해 보세요."]],[[0,2,"체결 연도, 주체, 조항 설명이 정확합니다. ‘윤요호’를 ‘운요호’로 고치세요."],[3,2,"급진개화파의 목표와 청군 개입에 따른 3일 만의 실패를 설명했습니다."],[5,1,"전주성을 점령한 뒤 정부와 전주 화약을 맺어 해산한 과정을 넣으면 1차 봉기와 재봉기의 연결이 정확해집니다."]],[[0,2,"개항 정책의 배경을 설명했습니다. 조선과 일본이 맺은 불평등 조약이라는 점과 개항·연안 측량권 등 조항을 넣으세요."],[3,2,"1884년과 청군 개입, 3일 만의 실패는 정확합니다. 김옥균 등 급진개화파가 청의 간섭을 벗어나 근대 개혁을 추진했다는 목적을 명시하세요."]],[[0,2,"1876년, 운요호 사건, 근대적 불평등 조약이라는 핵심을 짚었습니다."],[3,2,"1884년과 주도 세력이 정확합니다. 우정총국 개국 축하연을 계기로 거사했고 청군 개입으로 실패했다는 흐름을 덧붙이세요."],[5,1,"전봉준과 1894년은 정확합니다. 1차 봉기는 지방관의 수탈에 맞섰고 2차 봉기는 일본의 침략에 저항했다는 점을 구분하세요."],[10,2,"1897년 국호 변경과 고종의 황제 즉위가 핵심입니다. 환구단에서 황제에 오른 배경을 보완하고, 1898년 한러은행 설명은 과제 범위 밖이므로 본문에서 덜어내세요."]],[[0,2,"1876년과 최초의 근대적 불평등 조약이라는 설명이 정확합니다. ‘알본’을 ‘일본’으로 고치고 불평등한 조항을 한 가지 예로 들어 보세요."]],[[0,1,"‘외국과 맺은 최초의 약속’을 ‘외국과 맺은 최초의 근대적 조약’으로 고치고, 일본이 운요호 사건을 빌미로 체결을 압박했다고 쓰세요."],[3,0,"개화와 위정척사 논쟁은 배경으로 활용할 수 있습니다. 김옥균과 최익현의 직접 대화처럼 쓴 부분은 출처를 확인하고, 급진개화파의 거사·정령 14개조·청군 개입을 설명하세요."],[5,2,"전봉준과 전주성 점령, 조선 정부의 청군 파병 요청이 정확합니다. 전주 화약과 2차 봉기까지 이어 쓰면 흐름이 완성됩니다."]]], events=[["1876","강화도 조약","일본과의 불평등 조약을 통해 조선이 개항했습니다."],["1882","조미 수호 통상 조약","개항 이후 조선의 통상 외교가 미국으로 확대됐습니다."],["1882","임오군란","구식 군인의 봉기 이후 청의 내정 간섭이 강화됐습니다."],["1884","갑신정변","급진개화파의 근대 개혁 시도와 3일 만의 실패를 연결합니다."],["1885","톈진 조약","갑신정변 뒤 청과 일본이 조선 철병과 파병 시 사전 통보에 합의했습니다."],["1894","동학 농민 운동","농민의 개혁 요구와 일본의 침략에 대한 저항을 보여 줍니다."],["1894–1895","갑오개혁","신분제 폐지 등 근대적 제도 개혁을 보여 줍니다."],["1895","을미사변","명성황후 시해에서 이듬해 아관파천으로 이어지는 배경입니다."],["1896","아관파천","고종이 러시아 공사관으로 옮긴 사건으로, 환궁과 대한제국 수립의 배경입니다."],["1896","독립협회 창립","민간의 자주 독립 의식과 독립문 건립 운동을 보여 줍니다."],["1897","대한제국 수립","고종의 황제 즉위와 국호 변경으로 과제 연표를 마무리합니다."]], urls=["https://padlet.com/icedukr/1-s025xmuvg6fbltoltx4x","https://padlet.com/icedukr/2-s025xmvveh4flkeqqt6e","https://padlet.com/icedukr/3-s025xmveusgct0sgh5uf","https://padlet.com/icedukr/4-s025xn2nxwuqrx2ls6ni","https://padlet.com/icedukr/5-s025xn211my9zhukzw4s","https://padlet.com/icedukr/6-s025xn2z0sgmz08bp4lr"];
+function escapeHtml(value){return value.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+const statusLabels=['수정 필요','일부 수정','핵심 정확'];
+
+function accuracy(posts){const checked=posts.filter(post=>post[1]!==null);return checked.length?Math.round(100*checked.reduce((sum,post)=>sum+post[1],0)/(checked.length*2)):null}
+function accuracyLabel(score){return score===null?'—':score+'%'}
+function missing(posts){return events.filter((_,index)=>!posts.some(post=>post[0]===index))}
+
+const groups=document.getElementById('groups');
+const groupDialog=document.getElementById('group-dialog');
+let openGroup=null;
+function groupLists(posts){
+  const suggestions=missing(posts);
+  const notes=posts.map(([event,score,note,title,image])=>{
+    const imageLabels={suitable:'이미지 적합',revise:'이미지 보완',uncertain:'이미지 판단 보류',unavailable:'첨부 확인 불가',none:'이미지 첨부 없음'};
+    const imageLabel=image?imageLabels[image.status]:'이미지 검토 대기';
+    const imageTone=image?.status==='revise'?'s1':image?.status==='suitable'?'':'image-muted';
+    const imageBadge=`<span class="badge ${imageTone}">${imageLabel}</span>`;
+    return `<li><div class="review-heading"><strong>${escapeHtml(title||events[event]?.[1]||'제목 없음')}</strong><span class="review-badges"><span class="badge s${score}">${score===null?'검토 중':statusLabels[score]}</span>${score===null?'':imageBadge}</span></div><p>${escapeHtml(note)}</p>${image?.note?`<p class="image-note">${escapeHtml(image.note)}</p>`:''}</li>`;
+  }).join('');
+  const related=suggestions.map(([year,title,reason])=>`<li><time>${year}</time><strong>${title}</strong><p>${reason}</p></li>`).join('');
+  return `<div class="columns"><section><h4>게시글별 AI 검토</h4><ul class="summary-list">${notes||'<li>확인한 게시글 없음</li>'}</ul></section><section><h4>추가 추천 · ${suggestions.length}개</h4><ul class="events">${related||'<li>추천 사건을 모두 포함했습니다.</li>'}</ul></section></div>`;
+}
+function renderGroupDialog(i){
+  const posts=reviews[i];
+  const images=imageSuitability(posts);
+  document.getElementById('group-dialog-title').textContent=(i+1)+'모둠 상세';
+  document.getElementById('group-content').innerHTML=`<div class="row"><span>게시글 ${posts.length}개 · AI 정확도 ${accuracyLabel(accuracy(posts))} · 이미지 적합도 ${accuracyLabel(images.percent)}${images.total?' ('+images.suitable+'/'+images.total+'개)':''} · 과제 완성도 ${completion(posts).percent}% (${completion(posts).covered}/${events.length}개 반영)</span><a href="${urls[i]}" target="_blank" rel="noopener noreferrer">패들릿 열기</a></div>${groupLists(posts)}`;
+}
+function completion(posts){
+  const bestScores=events.map((_,event)=>posts.reduce((best,post)=>post[0]===event?Math.max(best,post[1]):best,0));
+  const points=bestScores.reduce((sum,score)=>sum+score,0);
+  const covered=events.filter((_,event)=>posts.some(post=>post[0]===event)).length;
+  return {percent:Math.round(100*points/(2*events.length)),covered};
+}
+
+function imageSuitability(posts){
+  const judged=posts.filter(post=>['suitable','revise'].includes(post[4]?.status));
+  const suitable=judged.filter(post=>post[4].status==='suitable').length;
+  return {percent:judged.length?Math.round(100*suitable/judged.length):null,suitable,total:judged.length};
+}
+
+function renderGroups(){
+  const max=Math.max(1,...reviews.map(posts=>posts.length));
+  const metric=(label,value,width)=>`<div class="metric"><div class="metric-label"><span>${label}</span><strong>${value}</strong></div><div class="track" aria-hidden="true"><div class="fill" style="width:${width}%"></div></div></div>`;
+  groups.innerHTML=reviews.map((posts,i)=>{
+    const score=accuracy(posts), image=imageSuitability(posts).percent, complete=completion(posts).percent;
+    const metrics=[
+      metric('게시글 수',posts.length+'개',100*posts.length/max),
+      metric('AI 정확도',accuracyLabel(score),score??0),
+      metric('이미지 적합도',accuracyLabel(image),image??0),
+      metric('과제 완성도',complete+'%',complete)
+    ].join('');
+    return `<article style="--i:${i}" aria-labelledby="group-${i}"><div class="row"><h3 id="group-${i}"><button class="card-button" type="button" data-group="${i}" aria-haspopup="dialog" aria-label="${i+1}모둠 상세 보기">${i+1}모둠</button></h3><span class="card-hint" aria-hidden="true">상세 보기</span></div><div class="metrics">${metrics}</div></article>`;
+  }).join('');
+  if(openGroup!==null)renderGroupDialog(openGroup);
+}
+
+groups.addEventListener('click',event=>{
+  const button=event.target.closest('.card-button')||event.target.closest('article')?.querySelector('.card-button');
+  if(!button)return;
+  openGroup=Number(button.dataset.group);
+  renderGroupDialog(openGroup);
+  groupDialog.showModal();
+});
+document.getElementById('group-close').addEventListener('click',()=>groupDialog.close());
+groupDialog.addEventListener('close',()=>{
+  groups.querySelector('[data-group="'+openGroup+'"]')?.focus();
+  openGroup=null;
+});
+groupDialog.addEventListener('click',event=>{if(event.target===groupDialog){
+  const bounds=groupDialog.getBoundingClientRect();
+  if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)groupDialog.close();
+}});
+renderGroups();
+const apiDialog=document.getElementById('api-dialog');
+const apiForm=document.getElementById('api-form');
+const apiOpen=document.getElementById('api-open');
+const apiStop=document.getElementById('api-stop');
+const liveStatus=document.getElementById('live-status');
+const snapshot=document.querySelector('.snapshot');
+let connection=null;
+let timer=null;
+
+
+apiOpen.addEventListener('click',()=>apiDialog.showModal());
+document.getElementById('api-cancel').addEventListener('click',()=>apiDialog.close());
+apiDialog.addEventListener('close',()=>apiForm.reset());
+apiForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(location.protocol==='file:'){apiDialog.close();liveStatus.textContent='API 연결을 사용하려면 실시간 패키지의 서버를 실행하세요.';return}
+  const fields=new FormData(apiForm);
+  connection?.abort.abort();
+  clearInterval(timer);
+  connection={padlet:fields.get('padlet').trim(),openai:fields.get('openai').trim(),cache:new Map(),abort:new AbortController()};
+  apiDialog.close();
+  apiStop.hidden=false;
+  refresh();
+  timer=setInterval(refresh,10000);
+});
+apiStop.addEventListener('click',()=>{
+  connection?.abort.abort();
+  connection=null;
+  clearInterval(timer);
+  apiStop.hidden=true;
+  document.body.classList.remove('working');
+  snapshot.textContent='연결 해제 · 마지막 검토 결과';
+  liveStatus.textContent='API 연결을 해제했습니다.';
+});
+async function callApi(route,data,signal){
+  const response=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal});
+  if(!response.ok){const error=await response.json().catch(()=>({}));throw new Error(error.error||'서버 연결을 확인하세요.')}
+  return response.json();
+}
+function showLiveResults(session,boards){
+  const updated=boards.map(board=>board.map(post=>{
+    const entry=session.cache.get(post.id);
+    return entry?.signature===post.signature
+      ?entry.review
+      :[-1,null,'',post.title||'제목 없음'];
+  }));
+  if(JSON.stringify(updated)===JSON.stringify(reviews))return;
+  reviews.splice(0,reviews.length,...updated);
+
+  renderGroups();
+}
+
+async function reviewChangedPosts(session,boards,changed){
+  const batchSize=4;
+  let offset=0;
+  let finished=0;
+  let failure;
+  async function reviewQueue(){
+    while(offset<changed.length&&!failure&&connection===session){
+      const batch=changed.slice(offset,offset+batchSize);
+      offset+=batchSize;
+      try{
+        const posts=batch.map(({title,body,attachment})=>({title,body,attachment}));
+        const result=await callApi('assess',{key:session.openai,posts},session.abort.signal);
+        if(connection!==session)return;
+        batch.forEach((post,i)=>session.cache.set(post.id,{
+          signature:post.signature,
+          review:[result[i].event,result[i].score,result[i].note,post.title||'제목 없음',result[i].image]
+        }));
+        finished+=batch.length;
+        showLiveResults(session,boards);
+        liveStatus.textContent='AI 검토 '+finished+'/'+changed.length+'개 완료';
+      }catch(error){failure??=error;}
+    }
+  }
+  liveStatus.textContent='AI 검토 0/'+changed.length+'개 완료 · 본문 및 이미지 분석 중';
+  await Promise.all(Array.from({length:Math.min(3,Math.ceil(changed.length/batchSize))},reviewQueue));
+  if(failure)throw failure;
+}
+
+async function refresh(){
+  const session=connection;
+  if(!session||session.busy)return;
+  session.busy=true;
+  document.body.classList.add('working');
+  try{
+    liveStatus.textContent='패들릿 게시글을 확인하는 중입니다.';
+    const boards=await callApi('boards',{key:session.padlet},session.abort.signal);
+    if(connection!==session)return;
+    const all=boards.flat();
+    const keys=new Set(all.map(post=>post.id));
+    for(const id of session.cache.keys())if(!keys.has(id))session.cache.delete(id);
+    const changed=all.filter(post=>session.cache.get(post.id)?.signature!==post.signature);
+    snapshot.textContent='실시간 연결 · 10초 간격';
+    showLiveResults(session,boards);
+    if(changed.length)await reviewChangedPosts(session,boards,changed);
+    if(connection!==session)return;
+    const time=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',timeStyle:'medium'}).format(new Date());
+    liveStatus.textContent=time+' · '+(changed.length?'AI 검토 '+changed.length+'/'+changed.length+'개 완료':'게시글 확인 완료 · 새로 검토할 글 없음');
+  }catch(error){
+    if(connection===session){
+      liveStatus.textContent=error.message;
+      if(/키|권한|할당량/.test(error.message)){
+        clearInterval(timer);
+        snapshot.textContent='API 연결 확인 필요';
+      }
+    }
+  }finally{
+    session.busy=false;
+    if(connection===session||!connection)document.body.classList.remove('working');
+  }
+}
+
+</script></body></html>
