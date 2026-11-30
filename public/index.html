@@ -16,7 +16,12 @@
 @media(min-width:1200px) and (min-height:680px){
   main{padding:clamp(10px,2vh,21px) 0 12px}
   .grid{gap:clamp(10px,1.7vh,18px)}
-}</style></head><body><header><div><h1>한국사 연표 대시보드</h1><p class="subtitle">강화도 조약부터 대한제국 수립까지 · 1876–1897년</p></div><div class="toolbar"><span class="snapshot">2026. 11. 30. 확인본</span><button id="api-open" type="button">실시간 분석 연결</button><button id="api-stop" type="button" hidden>연결 해제</button><p id="live-status" role="status">연결 시 10초마다 변경 확인</p></div></header><main><section class="grid" id="groups" aria-label="모둠별 현황"></section></main><footer><details><summary>AI 검토 기준과 참고 자료</summary><p>게시글 제목과 본문의 역사적 사실을 검토합니다. 1876년 강화도 조약부터 1897년 대한제국 선포까지의 사건은 정확하면 2점, 일부 사실 오류가 있으면 1점, 주요 오류가 있거나 중심 사건이 범위 밖이거나 확인 가능한 사실이 없으면 0점입니다. 분량이나 세부 설명의 생략은 감점 사유가 아닙니다. 정확도는 획득점수를 총 가능점수로 나눈 값이며, 전체 정확도는 게시글 수를 반영합니다. 실시간 연결 후 첨부 이미지의 사건 관련성, 시대 표현, 출처 및 재현 표기를 본문과 별도로 검토합니다. 이미지 적합도는 판정이 내려진 이미지 중 적합 비율입니다. 이미지 없음, 확인 불가, 판단 보류는 집계에서 제외합니다. 과제 완성도는 기준 사건 11개에 대해 정확한 설명 2점, 일부 오류 1점, 미반영 또는 중대한 오류 0점으로 계산합니다. 댓글은 검토 대상에서 제외합니다. 추가 추천은 참고 자료를 바탕으로 고른 11개 사건 중 모둠 연표에 아직 확인되지 않은 사건입니다. 정확도는 과제 기간 안의 모든 사건을 대상으로 판단합니다.</p><p class="refs"><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i400800">강화도 조약</a><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i400500">갑신정변</a><a href="https://contents.history.go.kr/data/pdf/nh/nh_039_0060.pdf">동학 농민 운동</a><a href="https://contents.history.go.kr/mobile/ht/view.do?levelId=ht_003_0010">대한제국 연표</a><a href="https://contents.history.go.kr/mobile/ht/view.do?levelId=ht_003_0020_0030_0020">독립협회</a></p></details></footer><dialog class="group-dialog" id="group-dialog" aria-labelledby="group-dialog-title"><div class="row"><h2 id="group-dialog-title"></h2><button id="group-close" type="button" autofocus>닫기</button></div><div id="group-content"></div></dialog><dialog id="api-dialog" aria-labelledby="api-title"><form id="api-form"><h2 id="api-title">실시간 AI 검토 연결</h2><p>서버에 저장된 API 키로 검토합니다. 게시글 제목·본문과 읽을 수 있는 첨부 이미지·캡션이 OpenAI API에 전송됩니다.</p><label>접속 비밀번호<input name="password" type="password" required autocomplete="current-password"></label><label><input name="remember" type="checkbox" style="display:inline;width:auto"> 이 기기에서 접속 유지</label><div class="actions"><button id="api-cancel" type="button">닫기</button><button type="submit">연결하고 분석</button></div></form></dialog><script>
+}/* Keep the dashboard steady during polling and partial review updates. */
+body::after{display:none}
+article,.fill,.group-dialog,.working .snapshot:before{animation:none!important}
+.fill{transition:width .35s ease-out}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style></head><body><header><div><h1>한국사 연표 대시보드</h1><p class="subtitle">강화도 조약부터 대한제국 수립까지 · 1876–1897년</p></div><div class="toolbar"><span class="snapshot">2026. 11. 30. 확인본</span><button id="api-open" type="button">실시간 분석 연결</button><button id="api-stop" type="button" hidden>연결 해제</button><p id="live-status" role="status">연결 시 10초마다 변경 확인</p></div></header><main><section class="grid" id="groups" aria-label="모둠별 현황"></section></main><footer><details><summary>AI 검토 기준과 참고 자료</summary><p>게시글 제목과 본문의 역사적 사실을 검토합니다. 1876년 강화도 조약부터 1897년 대한제국 선포까지의 사건은 정확하면 2점, 일부 사실 오류가 있으면 1점, 주요 오류가 있거나 중심 사건이 범위 밖이거나 확인 가능한 사실이 없으면 0점입니다. 분량이나 세부 설명의 생략은 감점 사유가 아닙니다. 정확도는 획득점수를 총 가능점수로 나눈 값이며, 전체 정확도는 게시글 수를 반영합니다. 실시간 연결 후 첨부 이미지의 사건 관련성, 시대 표현, 출처 및 재현 표기를 본문과 별도로 검토합니다. 이미지 적합도는 판정이 내려진 이미지 중 적합 비율입니다. 이미지 없음, 확인 불가, 판단 보류는 집계에서 제외합니다. 과제 완성도는 기준 사건 11개에 대해 정확한 설명 2점, 일부 오류 1점, 미반영 또는 중대한 오류 0점으로 계산합니다. 댓글은 검토 대상에서 제외합니다. 추가 추천은 참고 자료를 바탕으로 고른 11개 사건 중 모둠 연표에 아직 확인되지 않은 사건입니다. 정확도는 과제 기간 안의 모든 사건을 대상으로 판단합니다.</p><p class="refs"><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i400800">강화도 조약</a><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i400500">갑신정변</a><a href="https://contents.history.go.kr/data/pdf/nh/nh_039_0060.pdf">동학 농민 운동</a><a href="https://contents.history.go.kr/mobile/ht/view.do?levelId=ht_003_0010">대한제국 연표</a><a href="https://contents.history.go.kr/mobile/ht/view.do?levelId=ht_003_0020_0030_0020">독립협회</a></p></details></footer><dialog class="group-dialog" id="group-dialog" aria-labelledby="group-dialog-title"><div class="row"><h2 id="group-dialog-title"></h2><button id="group-close" type="button" autofocus>닫기</button></div><div id="group-content"></div></dialog><dialog id="api-dialog" aria-labelledby="api-title"><form id="api-form"><h2 id="api-title">실시간 AI 검토 연결</h2><p>서버에 저장된 API 키로 검토합니다. 게시글 제목·본문과 읽을 수 있는 첨부 이미지·캡션이 OpenAI API에 전송됩니다.</p><label>접속 비밀번호<input name="password" type="password" required autocomplete="current-password"></label><label><input name="remember" type="checkbox" style="display:inline;width:auto"> 이 기기에서 접속 유지</label><div class="actions"><button id="api-cancel" type="button">닫기</button><button type="submit">연결하고 분석</button></div></form></dialog><script>
 const reviews=[[[0,2,"불평등 조약과 개항의 영향을 잘 설명했습니다. 1876년을 제목에 붙이고 연안 측량권이나 영사 재판권을 한 가지 덧붙이세요."],[3,0,"1884년 12월 4일로 고치고, 인물 이름을 박영효·서광범으로 바로잡으세요."],[5,1,"지도자 이름은 전봉준입니다. 1차 봉기의 탐관오리 수탈 반대와 2차 봉기의 일본군에 대한 저항을 구분해 보세요."]],[[0,2,"체결 연도, 주체, 조항 설명이 정확합니다. ‘윤요호’를 ‘운요호’로 고치세요."],[3,2,"급진개화파의 목표와 청군 개입에 따른 3일 만의 실패를 설명했습니다."],[5,1,"전주성을 점령한 뒤 정부와 전주 화약을 맺어 해산한 과정을 넣으면 1차 봉기와 재봉기의 연결이 정확해집니다."]],[[0,2,"개항 정책의 배경을 설명했습니다. 조선과 일본이 맺은 불평등 조약이라는 점과 개항·연안 측량권 등 조항을 넣으세요."],[3,2,"1884년과 청군 개입, 3일 만의 실패는 정확합니다. 김옥균 등 급진개화파가 청의 간섭을 벗어나 근대 개혁을 추진했다는 목적을 명시하세요."]],[[0,2,"1876년, 운요호 사건, 근대적 불평등 조약이라는 핵심을 짚었습니다."],[3,2,"1884년과 주도 세력이 정확합니다. 우정총국 개국 축하연을 계기로 거사했고 청군 개입으로 실패했다는 흐름을 덧붙이세요."],[5,1,"전봉준과 1894년은 정확합니다. 1차 봉기는 지방관의 수탈에 맞섰고 2차 봉기는 일본의 침략에 저항했다는 점을 구분하세요."],[10,2,"1897년 국호 변경과 고종의 황제 즉위가 핵심입니다. 환구단에서 황제에 오른 배경을 보완하고, 1898년 한러은행 설명은 과제 범위 밖이므로 본문에서 덜어내세요."]],[[0,2,"1876년과 최초의 근대적 불평등 조약이라는 설명이 정확합니다. ‘알본’을 ‘일본’으로 고치고 불평등한 조항을 한 가지 예로 들어 보세요."]],[[0,1,"‘외국과 맺은 최초의 약속’을 ‘외국과 맺은 최초의 근대적 조약’으로 고치고, 일본이 운요호 사건을 빌미로 체결을 압박했다고 쓰세요."],[3,0,"개화와 위정척사 논쟁은 배경으로 활용할 수 있습니다. 김옥균과 최익현의 직접 대화처럼 쓴 부분은 출처를 확인하고, 급진개화파의 거사·정령 14개조·청군 개입을 설명하세요."],[5,2,"전봉준과 전주성 점령, 조선 정부의 청군 파병 요청이 정확합니다. 전주 화약과 2차 봉기까지 이어 쓰면 흐름이 완성됩니다."]]], events=[["1876","강화도 조약","일본과의 불평등 조약을 통해 조선이 개항했습니다."],["1882","조미 수호 통상 조약","개항 이후 조선의 통상 외교가 미국으로 확대됐습니다."],["1882","임오군란","구식 군인의 봉기 이후 청의 내정 간섭이 강화됐습니다."],["1884","갑신정변","급진개화파의 근대 개혁 시도와 3일 만의 실패를 연결합니다."],["1885","톈진 조약","갑신정변 뒤 청과 일본이 조선 철병과 파병 시 사전 통보에 합의했습니다."],["1894","동학 농민 운동","농민의 개혁 요구와 일본의 침략에 대한 저항을 보여 줍니다."],["1894–1895","갑오개혁","신분제 폐지 등 근대적 제도 개혁을 보여 줍니다."],["1895","을미사변","명성황후 시해에서 이듬해 아관파천으로 이어지는 배경입니다."],["1896","아관파천","고종이 러시아 공사관으로 옮긴 사건으로, 환궁과 대한제국 수립의 배경입니다."],["1896","독립협회 창립","민간의 자주 독립 의식과 독립문 건립 운동을 보여 줍니다."],["1897","대한제국 수립","고종의 황제 즉위와 국호 변경으로 과제 연표를 마무리합니다."]], urls=["https://padlet.com/icedukr/1-s025xmuvg6fbltoltx4x","https://padlet.com/icedukr/2-s025xmvveh4flkeqqt6e","https://padlet.com/icedukr/3-s025xmveusgct0sgh5uf","https://padlet.com/icedukr/4-s025xn2nxwuqrx2ls6ni","https://padlet.com/icedukr/5-s025xn211my9zhukzw4s","https://padlet.com/icedukr/6-s025xn2z0sgmz08bp4lr"];
 function escapeHtml(value){return value.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 const statusLabels=['수정 필요','일부 수정','핵심 정확'];
@@ -62,17 +67,28 @@ function imageSuitability(posts){
 function renderGroups(){
   const max=Math.max(1,...reviews.map(posts=>posts.length));
   const metric=(label,value,width)=>`<div class="metric"><div class="metric-label"><span>${label}</span><strong>${value}</strong></div><div class="track" aria-hidden="true"><div class="fill" style="width:${width}%"></div></div></div>`;
-  groups.innerHTML=reviews.map((posts,i)=>{
-    const score=accuracy(posts), image=imageSuitability(posts).percent, complete=completion(posts).percent;
-    const metrics=[
-      metric('게시글 수',posts.length+'개',100*posts.length/max),
-      metric('AI 정확도',accuracyLabel(score),score??0),
-      metric('이미지 적합도',accuracyLabel(image),image??0),
-      metric('과제 완성도',complete+'%',complete)
-    ].join('');
-    return `<article style="--i:${i}" aria-labelledby="group-${i}"><div class="row"><h3 id="group-${i}"><button class="card-button" type="button" data-group="${i}" aria-haspopup="dialog" aria-label="${i+1}모둠 상세 보기">${i+1}모둠</button></h3><span class="card-hint" aria-hidden="true">상세 보기</span></div><div class="metrics">${metrics}</div></article>`;
-  }).join('');
-  if(openGroup!==null)renderGroupDialog(openGroup);
+  if(!groups.children.length){
+    groups.innerHTML=reviews.map((_,i)=>`<article style="--i:${i}" aria-labelledby="group-${i}"><div class="row"><h3 id="group-${i}"><button class="card-button" type="button" data-group="${i}" aria-haspopup="dialog" aria-label="${i+1}모둠 상세 보기">${i+1}모둠</button></h3><span class="card-hint" aria-hidden="true">상세 보기</span></div><div class="metrics">${['게시글 수','AI 정확도','이미지 적합도','과제 완성도'].map(label=>metric(label,'—',0)).join('')}</div></article>`).join('');
+  }
+  reviews.forEach((posts,i)=>{
+    const values=[posts.length+'개',accuracyLabel(accuracy(posts)),accuracyLabel(imageSuitability(posts).percent),completion(posts).percent+'%'];
+    const widths=[100*posts.length/max,accuracy(posts)??0,imageSuitability(posts).percent??0,completion(posts).percent];
+    groups.children[i].querySelectorAll('.metric').forEach((element,j)=>{
+      const value=element.querySelector('strong'),bar=element.querySelector('.fill');
+      if(value.textContent!==values[j])value.textContent=values[j];
+      const width=widths[j]+'%';
+      if(bar.style.width!==width)bar.style.width=width;
+    });
+  });
+  if(openGroup!==null){
+    const signature=JSON.stringify(reviews[openGroup]);
+    if(groupDialog.dataset.signature!==signature){
+      const scroll=groupDialog.scrollTop;
+      renderGroupDialog(openGroup);
+      groupDialog.scrollTop=scroll;
+      groupDialog.dataset.signature=signature;
+    }
+  }
 }
 
 groups.addEventListener('click',event=>{
@@ -80,6 +96,7 @@ groups.addEventListener('click',event=>{
   if(!button)return;
   openGroup=Number(button.dataset.group);
   renderGroupDialog(openGroup);
+  groupDialog.dataset.signature=JSON.stringify(reviews[openGroup]);
   groupDialog.showModal();
 });
 document.getElementById('group-close').addEventListener('click',()=>groupDialog.close());
